@@ -1,0 +1,375 @@
+/* ============================================
+   MetaSynexa Capital — Splash Screen
+   Theme: Metallic Blue + Gold · Premium Trading
+   ============================================ */
+
+.SplashScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 55%, #0a1426 0%, #050912 55%, #000000 100%);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  font-family: "Cinzel", "Trajan Pro", "Playfair Display", Georgia, serif;
+}
+
+.SplashScreen.is-leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+/* ---------- Background layers ---------- */
+
+.splash-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(80, 130, 200, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 130, 200, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 80%);
+  animation: gridDrift 18s linear infinite;
+}
+
+@keyframes gridDrift {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(64px, 64px); }
+}
+
+.splash-bg-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(60, 110, 180, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.12) 0%, transparent 30%);
+  filter: blur(20px);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1;   }
+}
+
+.splash-bg-rim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 25%, transparent 75%, rgba(0,0,0,0.8) 100%);
+  pointer-events: none;
+}
+
+/* ---------- Floating particles ---------- */
+
+.splash-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #d4af37;
+  box-shadow: 0 0 6px #d4af37, 0 0 12px rgba(212, 175, 55, 0.4);
+  opacity: 0;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(20px); opacity: 0; }
+  15%  { opacity: 0.9; }
+  85%  { opacity: 0.6; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.particle-1  { left: 8%;  bottom: 0; animation-delay: 0.2s; }
+.particle-2  { left: 15%; bottom: 0; animation-delay: 1.4s; }
+.particle-3  { left: 22%; bottom: 0; animation-delay: 2.6s; background: #6a8db8; box-shadow: 0 0 6px #6a8db8; }
+.particle-4  { left: 30%; bottom: 0; animation-delay: 0.8s; }
+.particle-5  { left: 38%; bottom: 0; animation-delay: 3.2s; }
+.particle-6  { left: 45%; bottom: 0; animation-delay: 1.0s; background: #6a8db8; box-shadow: 0 0 6px #6a8db8; }
+.particle-7  { left: 55%; bottom: 0; animation-delay: 2.0s; }
+.particle-8  { left: 62%; bottom: 0; animation-delay: 0.5s; }
+.particle-9  { left: 70%; bottom: 0; animation-delay: 3.5s; background: #6a8db8; box-shadow: 0 0 6px #6a8db8; }
+.particle-10 { left: 78%; bottom: 0; animation-delay: 1.8s; }
+.particle-11 { left: 85%; bottom: 0; animation-delay: 2.8s; }
+.particle-12 { left: 92%; bottom: 0; animation-delay: 0.3s; }
+.particle-13 { left: 50%; bottom: 0; animation-delay: 4.0s; }
+.particle-14 { left: 35%; bottom: 0; animation-delay: 4.5s; background: #6a8db8; box-shadow: 0 0 6px #6a8db8; }
+
+/* ---------- Content ---------- */
+
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 0 24px;
+  text-align: center;
+  animation: contentRise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes contentRise {
+  0%   { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Bull stage ---------- */
+
+.splash-stage {
+  position: relative;
+  width: min(520px, 80vw);
+  filter:
+    drop-shadow(0 8px 18px rgba(0, 0, 0, 0.7))
+    drop-shadow(0 0 30px rgba(60, 110, 180, 0.35));
+}
+
+.bull-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: center bottom;
+  animation:
+    bullEnter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    bullGallop 0.7s ease-in-out 1.2s infinite;
+}
+
+@keyframes bullEnter {
+  0%   { opacity: 0; transform: translateX(-30px) scale(0.95); }
+  60%  { opacity: 1; transform: translateX(4px)   scale(1.01); }
+  100% { opacity: 1; transform: translateX(0)     scale(1);    }
+}
+
+/* Galloping "bull run" bob — kicks in after the entrance */
+@keyframes bullGallop {
+  0%   { transform: translateY(0)     rotate(0deg);    }
+  20%  { transform: translateY(-12px) rotate(-1.6deg); }
+  40%  { transform: translateY(0)     rotate(0deg);    }
+  60%  { transform: translateY(-7px)  rotate(1.3deg);  }
+  80%  { transform: translateY(-1px)  rotate(0deg);    }
+  100% { transform: translateY(0)     rotate(0deg);    }
+}
+
+.bull-group {
+  transform-origin: center bottom;
+  animation: bullBreathe 3.2s ease-in-out infinite;
+}
+
+@keyframes bullBreathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.012); }
+}
+
+/* Glowing red eye pulse */
+.bull-eye-glow {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: eyePulse 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #ff2a2a) drop-shadow(0 0 16px rgba(255, 40, 40, 0.6));
+}
+
+@keyframes eyePulse {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  50%      { opacity: 0.85; transform: scale(1.12); }
+}
+
+/* Horns gold shimmer */
+.bull-horn {
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.6));
+}
+
+/* Snort puffs */
+.bull-snort {
+  animation: snortDrift 1.8s ease-in-out infinite;
+  transform-origin: 460px 232px;
+  transform-box: fill-box;
+}
+
+@keyframes snortDrift {
+  0%   { opacity: 0; transform: translateX(0) scale(0.7); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(18px) scale(1.2); }
+}
+
+/* Candlestick chart accents */
+.bull-candles {
+  animation: candleFade 3s ease-in-out infinite;
+}
+
+@keyframes candleFade {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.5; }
+}
+
+/* Ground shadow */
+.bull-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 60%;
+  height: 18px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.75) 0%, transparent 70%);
+  filter: blur(6px);
+  animation: gallopShadow 0.7s ease-in-out 1.2s infinite;
+}
+
+/* Shadow bounces in sync with bullGallop: widest when grounded, tight at peaks */
+@keyframes gallopShadow {
+  0%   { transform: translateX(-50%) scaleX(1);    opacity: 0.8;  }
+  20%  { transform: translateX(-50%) scaleX(0.78); opacity: 0.5;  }
+  40%  { transform: translateX(-50%) scaleX(1);    opacity: 0.8;  }
+  60%  { transform: translateX(-50%) scaleX(0.86); opacity: 0.58; }
+  80%  { transform: translateX(-50%) scaleX(0.98); opacity: 0.78; }
+  100% { transform: translateX(-50%) scaleX(1);    opacity: 0.8;  }
+}
+
+/* ---------- Brand wordmark ---------- */
+
+.splash-brand {
+  margin: 8px 0 0;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  display: inline-flex;
+  gap: 0.18em;
+  animation: brandReveal 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+}
+
+@keyframes brandReveal {
+  0%   { opacity: 0; transform: translateY(14px); letter-spacing: 0.2em; }
+  100% { opacity: 1; transform: translateY(0);    letter-spacing: 0.04em; }
+}
+
+.brand-meta {
+  background: linear-gradient(180deg, #ffffff 0%, #c8d4e6 45%, #6a7e9a 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 12px rgba(180, 200, 230, 0.15);
+}
+
+.brand-syn {
+  background: linear-gradient(180deg, #FFE9A0 0%, #E5B341 45%, #8a6a1c 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 14px rgba(212, 175, 55, 0.35);
+}
+
+/* ---------- Divider with CAPITAL label ---------- */
+
+.splash-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+  animation: contentRise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both;
+}
+
+.divider-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+.divider-label {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.45em;
+  color: #f0f3f8;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Tagline ---------- */
+
+.splash-tagline {
+  margin: 6px 0 0;
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #d4af37;
+  opacity: 0.9;
+  animation: contentRise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both;
+}
+
+/* ---------- Progress bar ---------- */
+
+.splash-progress {
+  margin-top: 20px;
+  width: min(320px, 60vw);
+  height: 2px;
+  background: rgba(212, 175, 55, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.splash-progress-bar {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #FFE9A0 30%, #E5B341 50%, #FFE9A0 70%, transparent);
+  transform: translateX(-100%);
+  animation: progressSweep 2.4s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(229, 179, 65, 0.6);
+}
+
+@keyframes progressSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%);  }
+}
+
+/* ---------- Footer line ---------- */
+
+.splash-footer {
+  margin-top: 14px;
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(200, 212, 230, 0.45);
+  animation: contentRise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s both;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-bg-grid,
+  .splash-bg-glow,
+  .bull-group,
+  .bull-eye-glow,
+  .bull-snort,
+  .bull-candles,
+  .bull-shadow,
+  .splash-progress-bar,
+  .particle {
+    animation: none;
+  }
+  .bull-svg { animation: none; opacity: 1; transform: none; }
+  .splash-brand { animation: none; }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 480px) {
+  .splash-stage { width: 90vw; }
+  .divider-line { width: 36px; }
+  .divider-label { letter-spacing: 0.35em; font-size: 0.8rem; }
+  .splash-tagline { letter-spacing: 0.22em; }
+}
